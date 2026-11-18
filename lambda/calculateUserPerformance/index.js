@@ -265,7 +265,7 @@ exports.handler = async (event) => {
             } else if (eventGameWeek !== null) {
                 gameQuery.gameWeek = eventGameWeek;
             }
-            console.log('eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear :>> ', eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear);
+            console.log('eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear :>> ', eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear, gameQuery);
         } else {
             return {status: 200, succeeded: false, message: "Event incomplete", event}
         }

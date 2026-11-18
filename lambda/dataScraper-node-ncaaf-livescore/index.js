@@ -254,6 +254,7 @@ exports.handler = async (event, context, callback) => {
     const today = Date.now()
     //
     const URL = `https://www.espn.com/college-football/scoreboard/_/week/1/year/${year}/seasontype/${season}?_xhr=pageContent`
+    // https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?lang=en&region=us&calendartype=blacklist&limit=100&showAirings=true&dates=2026&seasontype=2&week=11
     const options = {
         Method: 'GET'
     };
