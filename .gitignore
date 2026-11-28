@@ -22,3 +22,4 @@ node_modules/*
 lambda/dataScraper-python-nfl-team-wins/chromedriver
 lambda/dataScraper-python-nfl-team-wins/headless-chromium
 *.pyc
+*/python/*
