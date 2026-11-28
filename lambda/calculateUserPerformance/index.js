@@ -265,7 +265,7 @@ exports.handler = async (event) => {
             } else if (eventGameWeek !== null) {
                 gameQuery.gameWeek = eventGameWeek;
             }
-            console.log('eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear :>> ', eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear);
+            console.log('eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear :>> ', eventGameId, eventGameWeek, eventGameDate, eventSport, eventSeason, eventYear, gameQuery);
         } else {
             return {status: 200, succeeded: false, message: "Event incomplete", event}
         }
@@ -309,7 +309,7 @@ exports.handler = async (event) => {
         var collection = db.collection(gamesCollection);
         var queryPromises = [];
         const games = await collection.find(gameQuery, {_id: false}).toArray();
-        console.log('games.length :>> ', games.length);
+        console.log('games.length :>> ', gamesCollection, games.length);
         for (const [gameIndex, game] of games.entries()) {
             //console.log("game: ", game)
             const gamePredictionQuery = {
