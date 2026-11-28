@@ -108,6 +108,14 @@ exports.handler = async (event, context, callback) => {
                         Payload: JSON.stringify(downstreamPayload)
                     };
 
+
+                    var calculateSurvivorLeaderboard = {
+                        FunctionName: 'calculateSurvivorLeaderboard', // the lambda function we are going to invoke
+                        InvocationType: 'Event',
+                        LogType: 'None',
+                        Payload: JSON.stringify(downstreamPayload)
+                    };
+
                     const lambdaParams = {
                         FunctionName: 'getGameWeek', // the lambda function we are going to invoke
                         InvocationType: 'RequestResponse',
@@ -128,6 +136,19 @@ exports.handler = async (event, context, callback) => {
                     const { Payload, LogResult } = await lambda.send(command);
                     console.log('Payload', Payload);
                     console.log('LogResult', LogResult);
+
+                    const survivorCommand = new InvokeCommand(calculateSurvivorLeaderboard, function(err, data) {
+                        console.log('err', err);
+                        console.log('data', data);
+                        if (err) {
+                            return { status: 500, message: 'addToGroupError', error: err };
+                        } else {
+                            return { status: 200, message: results.length + "Users updated" };
+                        }
+                    })  
+                    const { Payload: survivorPayload, LogResult: survivorLogResult } = await lambda.send(survivorCommand);
+                    console.log('SurvivorPayload', survivorPayload);
+                    console.log('SurvivorLogResult', survivorLogResult);
                     return {
                         status: 200,
                         message: results.length + "Users updated",

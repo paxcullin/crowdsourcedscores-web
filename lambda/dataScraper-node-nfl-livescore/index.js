@@ -197,6 +197,8 @@ exports.handler = async (event) => {
     const today = Date.now()
     //
     const URL = `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?lang=en&region=us&calendartype=blacklist&limit=100&showAirings=true&dates=${year ? year : 2026}&seasontype=${season === "post" ? 3 : season === "pre" ? 1 : 2}&week=${gameWeek ? gameWeek : 11}`
+    //https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=football&league=college-football&region=us&lang=en&contentorigin=espn&configuration=STREAM_MENU&platform=web&features=sfb-all%2Ccutl&buyWindow=1m&showAirings=buy%2Clive%2Creplay&showZipLookup=true&tz=America%2FLos_Angeles&postalCode=97229&playabilitySource=playbackId
+    //https://site.web.api.espn.com/apis/personalized/v2/scoreboard/header?sport=football&league=college-football&region=us&lang=en&contentorigin=espn&configuration=STREAM_MENU&platform=web&features=sfb-all%2Ccutl&buyWindow=1m&showAirings=buy%2Clive%2Creplay&showZipLookup=true&tz=America%2FLos_Angeles&postalCode=97229&playabilitySource=playbackId
     console.log('URL', URL);
     const options = {
         Method: 'GET'
