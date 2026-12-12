@@ -12,7 +12,7 @@
     "author": "Chris Aronchick",
     "license": "ISC",
     "dependencies": {
-      "mongodb": "^3.0.5"
+      "mongodb": "^7.9.0"
     }
   }
   
